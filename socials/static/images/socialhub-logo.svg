@@ -1,0 +1,21 @@
+<svg width="75" height="75" viewBox="0 0 75 75" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="37.5" cy="37.5" r="35" fill="#6366f1" stroke="#4f46e5" stroke-width="2"/>
+  
+  <!-- Social network icon - interconnected circles -->
+  <circle cx="25" cy="30" r="8" fill="white" opacity="0.9"/>
+  <circle cx="50" cy="30" r="8" fill="white" opacity="0.9"/>
+  <circle cx="37.5" cy="50" r="8" fill="white" opacity="0.9"/>
+  
+  <!-- Connection lines -->
+  <line x1="33" y1="30" x2="42" y2="30" stroke="white" stroke-width="2" opacity="0.7"/>
+  <line x1="29" y1="35" x2="33" y2="45" stroke="white" stroke-width="2" opacity="0.7"/>
+  <line x1="46" y1="35" x2="42" y2="45" stroke="white" stroke-width="2" opacity="0.7"/>
+  
+  <!-- Small dots for network effect -->
+  <circle cx="20" cy="25" r="2" fill="white" opacity="0.6"/>
+  <circle cx="55" cy="25" r="2" fill="white" opacity="0.6"/>
+  <circle cx="37.5" cy="15" r="2" fill="white" opacity="0.6"/>
+</svg>
+
+

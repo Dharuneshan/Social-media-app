@@ -1,0 +1,376 @@
+{% extends 'main.html' %}
+{% load static %} 
+
+{% block styles %}
+<link rel="stylesheet" href="{% static 'styles/home.scss' %}" />
+
+<!-- Icons -->
+<link rel="stylesheet" href="https://unicons.iconscout.com/release/v2.1.6/css/unicons.css">
+
+<!-- Font-awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css" integrity="sha512-xh6O/CkQoPOWDdYTDqeRdPCVd1SpvCA9XXcUnZS2FmJNp1coAFzvtCN9BmamE+4aHK8yyUHUSCcJHgXloTyT2A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<style>
+  .dashboard-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+  }
+  
+  .dashboard-header {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  }
+  
+  .welcome-section {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  
+  .profile-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    margin-right: 20px;
+    border: 4px solid #6366f1;
+  }
+  
+  .welcome-text h1 {
+    color: #333;
+    margin: 0;
+    font-size: 2.5rem;
+  }
+  
+  .welcome-text p {
+    color: #666;
+    margin: 5px 0 0 0;
+    font-size: 1.1rem;
+  }
+  
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+  }
+  
+  .stat-card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+  }
+  
+  .stat-card:hover {
+    transform: translateY(-5px);
+  }
+  
+  .stat-icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    color: #6366f1;
+  }
+  
+  .stat-number {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 5px;
+  }
+  
+  .stat-label {
+    color: #666;
+    font-size: 1rem;
+  }
+  
+  .dashboard-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+  }
+  
+  .main-content {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  }
+  
+  .sidebar-content {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  }
+  
+  .section-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #6366f1;
+  }
+  
+  .recent-posts {
+    margin-bottom: 30px;
+  }
+  
+  .post-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    transition: background-color 0.3s ease;
+  }
+  
+  .post-item:hover {
+    background-color: #f8f9ff;
+  }
+  
+  .post-image {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-right: 15px;
+  }
+  
+  .post-info h4 {
+    margin: 0 0 5px 0;
+    color: #333;
+    font-size: 1rem;
+  }
+  
+  .post-info p {
+    margin: 0;
+    color: #666;
+    font-size: 0.9rem;
+  }
+  
+  .quick-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 30px;
+  }
+  
+  .action-btn {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 15px;
+    text-decoration: none;
+    text-align: center;
+    font-weight: bold;
+    transition: transform 0.3s ease;
+  }
+  
+  .action-btn:hover {
+    transform: translateY(-2px);
+    color: white;
+  }
+  
+  .suggested-users {
+    margin-bottom: 30px;
+  }
+  
+  .user-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    margin-bottom: 15px;
+  }
+  
+  .user-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin-right: 15px;
+  }
+  
+  .user-info h5 {
+    margin: 0 0 5px 0;
+    color: #333;
+  }
+  
+  .user-info p {
+    margin: 0;
+    color: #666;
+    font-size: 0.9rem;
+  }
+  
+  .nav-links {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+  }
+  
+  .nav-link {
+    background: #f8f9ff;
+    color: #6366f1;
+    padding: 10px 20px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s ease;
+  }
+  
+  .nav-link:hover {
+    background: #6366f1;
+    color: white;
+  }
+  
+  @media (max-width: 768px) {
+    .dashboard-content {
+      grid-template-columns: 1fr;
+    }
+    
+    .stats-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .quick-actions {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block title %}
+<title>Dashboard - SocialHub</title>
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+  <!-- Header -->
+  <div class="dashboard-header">
+    <div class="welcome-section">
+      <img src="{{user_profile.profileimg.url}}" alt="Profile" class="profile-avatar">
+      <div class="welcome-text">
+        <h1>Welcome back, {{user_profile.fname}}!</h1>
+        <p>@{{user_profile.username}} • {{user_profile.description}}</p>
+      </div>
+    </div>
+    
+    <div class="nav-links">
+      <a href="{% url 'home' %}" class="nav-link">
+        <i class="uil uil-home"></i> Home Feed
+      </a>
+      <a href="{% url 'add_post' %}" class="nav-link">
+        <i class="uil uil-plus"></i> Create Post
+      </a>
+      <a href="{% url 'show_profile_page' user_profile.id %}" class="nav-link">
+        <i class="uil uil-user"></i> My Profile
+      </a>
+      <a href="{% url 'logout' %}" class="nav-link">
+        <i class="uil uil-signout"></i> Logout
+      </a>
+    </div>
+  </div>
+
+  <!-- Stats Grid -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon">
+        <i class="uil uil-post"></i>
+      </div>
+      <div class="stat-number">{{total_posts}}</div>
+      <div class="stat-label">Total Posts</div>
+    </div>
+    
+    <div class="stat-card">
+      <div class="stat-icon">
+        <i class="uil uil-heart"></i>
+      </div>
+      <div class="stat-number">{{total_likes}}</div>
+      <div class="stat-label">Total Likes</div>
+    </div>
+    
+    <div class="stat-card">
+      <div class="stat-icon">
+        <i class="uil uil-users-alt"></i>
+      </div>
+      <div class="stat-number">{{followers_count}}</div>
+      <div class="stat-label">Followers</div>
+    </div>
+    
+    <div class="stat-card">
+      <div class="stat-icon">
+        <i class="uil uil-user-plus"></i>
+      </div>
+      <div class="stat-number">{{following_count}}</div>
+      <div class="stat-label">Following</div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="dashboard-content">
+    <div class="main-content">
+      <h2 class="section-title">Recent Activity</h2>
+      
+      <div class="recent-posts">
+        {% if recent_posts %}
+          {% for post in recent_posts %}
+          <div class="post-item">
+            <img src="{{post.get_owner_pp}}" alt="Post" class="post-image">
+            <div class="post-info">
+              <h4>{{post.title}}</h4>
+              <p>By {% if post.author.profile %}{{ post.author.profile.fname }} {{ post.author.profile.lname }}{% else %}{{ post.author.username }}{% endif %} • {{post.post_date}} • {{post.no_of_likes}} likes</p>
+            </div>
+          </div>
+          {% endfor %}
+        {% else %}
+          <p>No recent posts found.</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="sidebar-content">
+      <h3 class="section-title">Quick Actions</h3>
+      <div class="quick-actions">
+        <a href="{% url 'add_post' %}" class="action-btn">
+          <i class="uil uil-plus"></i><br>Create Post
+        </a>
+        <a href="{% url 'edit_profile_page' user_profile.id %}" class="action-btn">
+          <i class="uil uil-edit"></i><br>Edit Profile
+        </a>
+        <a href="{% url 'friends' %}" class="action-btn">
+          <i class="uil uil-users-alt"></i><br>Find Friends
+        </a>
+        <a href="{% url 'search' %}" class="action-btn">
+          <i class="uil uil-search"></i><br>Search Users
+        </a>
+      </div>
+
+      <h3 class="section-title">Suggested Users</h3>
+      <div class="suggested-users">
+        {% for user in suggested_users %}
+        <div class="user-item">
+          <img src="{{user.profileimg.url}}" alt="User" class="user-avatar">
+          <div class="user-info">
+            <h5>{{user.fname}} {{user.lname}}</h5>
+            <p>@{{user.username}}</p>
+          </div>
+        </div>
+        {% empty %}
+        <p>No suggestions available.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
